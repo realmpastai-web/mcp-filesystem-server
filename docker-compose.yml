@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build: .
+    environment:
+      - ALLOWED_DIRS=/data
+      - MAX_FILE_SIZE=10485760
+      - LOG_LEVEL=info
+    volumes:
+      - ./data:/data:ro
+    restart: unless-stopped
